@@ -1,4 +1,4 @@
-// 1.20.1	2026-09-17T14:07:34.506075197	Block States: bejeweled
+// 1.20.1	2026-11-19T19:00:22.541830738	Block States: bejeweled
 2417241507be52f1391bc7f903818b6c721c164e assets/bejeweled/blockstates/aquamarine_block.json
 6c7a893a114be99e7c48c8d0cba69d9764853920 assets/bejeweled/blockstates/basalt_blue_corundum_ore.json
 e2b552c12deb34d366fef8ba37974792d483fcda assets/bejeweled/blockstates/brain_coral_block_polyp.json
@@ -17,6 +17,7 @@ c2813952e326a1c7f3da1620f6e19b5cf025f4cf assets/bejeweled/blockstates/granite_be
 9341ad43699b5a7a7f353364bb1303354292cf28 assets/bejeweled/blockstates/granite_topaz_ore.json
 050e58a248707c68446f1b229b4a4c4ecc5dbb7b assets/bejeweled/blockstates/horn_coral_block_polyp.json
 1c254f294d390d417cadf8216595767b27e7639d assets/bejeweled/blockstates/jade_block.json
+e7c724b8359f11dcb7f2af71fa77546863fde9c8 assets/bejeweled/blockstates/jewelers_table.json
 46b091486c1d0496850f3cf21305737b6179680a assets/bejeweled/blockstates/opal_block.json
 887a9260f50cca6f9c71e54355aa91259ed7a461 assets/bejeweled/blockstates/pearl_block.json
 e7d0b910e6329224a034fedacae9d5f83e066e9b assets/bejeweled/blockstates/peridot_block.json
@@ -84,6 +85,7 @@ a23d5d9defd74e697b3c062e199628d85a6cff87 assets/bejeweled/models/item/fire_coral
 5a7fa9a6faab235bee871f4f04c770fa8bc5fc4e assets/bejeweled/models/item/granite_topaz_ore.json
 4472615f41261d9cd40309c78aad2ecd076ca938 assets/bejeweled/models/item/horn_coral_block_polyp.json
 71fe40539487561761fbd79e00744e1ddfb5d37b assets/bejeweled/models/item/jade_block.json
+23d07f2ce66c2b5fd15e8a6cf729e04ca795c75b assets/bejeweled/models/item/jewelers_table.json
 c31bafeb737dfb20f92aa8f41b9958b17d4c74ea assets/bejeweled/models/item/opal_block.json
 7d0746015b5d1f06065cefc03d2c283e0bf4ac7a assets/bejeweled/models/item/pearl_block.json
 51cd8e2149eaafa79ad4a8c28aada96b3d6d2686 assets/bejeweled/models/item/peridot_block.json

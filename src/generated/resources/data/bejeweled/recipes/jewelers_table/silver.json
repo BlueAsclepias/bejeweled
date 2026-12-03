@@ -1,0 +1,24 @@
+{
+  "type": "bejeweled:jewelers_table",
+  "material": {
+    "tag": "forge:ingots/silver"
+  },
+  "results": [
+    {
+      "cost": 1,
+      "result": "bejeweled:silver_ring"
+    },
+    {
+      "cost": 2,
+      "result": "bejeweled:silver_amulet"
+    },
+    {
+      "cost": 2,
+      "result": "bejeweled:silver_bracelet"
+    },
+    {
+      "cost": 3,
+      "result": "bejeweled:silver_circlet"
+    }
+  ]
+}

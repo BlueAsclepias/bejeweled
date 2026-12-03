@@ -2,6 +2,7 @@ package net.blueasclepias.bejeweled.common.registry;
 
 import net.blueasclepias.bejeweled.common.block.CoralPolypBlock;
 import net.blueasclepias.bejeweled.common.block.GemCuttingTableBlock;
+import net.blueasclepias.bejeweled.common.block.JewelersTableBlock;
 import net.blueasclepias.bejeweled.common.data.coral.defaults.CoralPolypEntries;
 import net.blueasclepias.bejeweled.common.data.coral.definition.CoralPolypEntry;
 import net.blueasclepias.bejeweled.common.data.coral.registry.CoralPolypRegistry;
@@ -44,6 +45,17 @@ public class ModBlocks {
                             BlockBehaviour.Properties.of()
                                     .strength(2.5F)
                                     .sound(SoundType.WOOD)
+                    )
+            );
+
+    // ===== JEWELER'S TABLE =====
+    public static final RegistryObject<Block> JEWELERS_TABLE =
+            BLOCKS.register(
+                    "jewelers_table",
+                    () -> new JewelersTableBlock(
+                            BlockBehaviour.Properties.of()
+                                    .strength(3.5F)
+                                    .sound(SoundType.METAL)
                     )
             );
 

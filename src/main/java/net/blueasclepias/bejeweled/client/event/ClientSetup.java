@@ -4,6 +4,7 @@ import net.blueasclepias.bejeweled.common.item.model.DynamicItemModelHandler;
 import net.blueasclepias.bejeweled.common.registry.ModItems;
 import net.blueasclepias.bejeweled.common.registry.ModMenus;
 import net.blueasclepias.bejeweled.common.screen.GemCuttingTableScreen;
+import net.blueasclepias.bejeweled.common.screen.JewelersTableScreen;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.MenuScreens;
 import net.minecraft.world.item.Item;
@@ -29,6 +30,10 @@ public class ClientSetup {
             MenuScreens.register(
                     ModMenus.GEM_CUTTING_TABLE.get(),
                     GemCuttingTableScreen::new
+            );
+            MenuScreens.register(
+                    ModMenus.JEWELERS_TABLE.get(),
+                    JewelersTableScreen::new
             );
         });
 

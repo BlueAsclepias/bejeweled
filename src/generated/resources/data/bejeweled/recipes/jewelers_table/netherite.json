@@ -1,0 +1,24 @@
+{
+  "type": "bejeweled:jewelers_table",
+  "material": {
+    "tag": "forge:ingots/netherite"
+  },
+  "results": [
+    {
+      "cost": 1,
+      "result": "bejeweled:netherite_ring"
+    },
+    {
+      "cost": 2,
+      "result": "bejeweled:netherite_amulet"
+    },
+    {
+      "cost": 2,
+      "result": "bejeweled:netherite_bracelet"
+    },
+    {
+      "cost": 3,
+      "result": "bejeweled:netherite_circlet"
+    }
+  ]
+}

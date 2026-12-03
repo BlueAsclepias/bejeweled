@@ -1,0 +1,24 @@
+{
+  "type": "bejeweled:jewelers_table",
+  "material": {
+    "tag": "forge:ingots/bronze"
+  },
+  "results": [
+    {
+      "cost": 1,
+      "result": "bejeweled:bronze_ring"
+    },
+    {
+      "cost": 2,
+      "result": "bejeweled:bronze_amulet"
+    },
+    {
+      "cost": 2,
+      "result": "bejeweled:bronze_bracelet"
+    },
+    {
+      "cost": 3,
+      "result": "bejeweled:bronze_circlet"
+    }
+  ]
+}

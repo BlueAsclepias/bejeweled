@@ -1,4 +1,4 @@
-// 1.20.1	2026-03-03T11:29:06.557695494	Recipes
+// 1.20.1	2026-12-02T21:24:32.657400571	Recipes
 d8fc594fb52ffa27c20b07f447d3b2db0ddd62ad data/bejeweled/advancements/recipes/building_blocks/aquamarine_block.json
 2cefd7b34a02af0b2408d880885e7601272ae9dc data/bejeweled/advancements/recipes/building_blocks/garnet_block.json
 c8b47bb00b45f92351fa18705b2740bb227f7202 data/bejeweled/advancements/recipes/building_blocks/jade_block.json
@@ -79,6 +79,13 @@ e1b589dac409e69f6c2470d9c10d948ca8015e9d data/bejeweled/recipes/jade_from_blasti
 540ab6d9ca65e1a172de6ffa73aa443cbfb02e2f data/bejeweled/recipes/jade_from_smelting_deepslate_nephrite_ore.json
 f3eef924243449c133b0078923da4d5727ecdf8b data/bejeweled/recipes/jade_from_smelting_stone_jadeite_ore.json
 57556b1f062e71501f2704580900827a87504375 data/bejeweled/recipes/jade_from_smelting_stone_nephrite_ore.json
+03c0501423ec5a9a31af1897d7ea97f6541b0698 data/bejeweled/recipes/jewelers_table/bronze.json
+a6d913788bb97c8826ea059e4db87e84f70db4f1 data/bejeweled/recipes/jewelers_table/copper.json
+1a3f55517d0800da10ca1b57b3a171f139677d8a data/bejeweled/recipes/jewelers_table/gold.json
+0b3f083a748636a1f9cd288f81b51721dc2fef47 data/bejeweled/recipes/jewelers_table/iron.json
+c000d34f0746f8d2d813a668e9f1ae1d16739568 data/bejeweled/recipes/jewelers_table/netherite.json
+d9936657e24e62e8666610e994d9f20ed92896e9 data/bejeweled/recipes/jewelers_table/silver.json
+ae108764ff55a11c7c2a95146d382144922ea14d data/bejeweled/recipes/jewelers_table/steel.json
 82f9ca7250e3485e9e905361edb295abf7c52fc8 data/bejeweled/recipes/opal_block.json
 931d3de1ca5929d936808306408c68e63a5c9c8e data/bejeweled/recipes/opal_from_blasting_terracotta_opal_ore.json
 2653d38a95ec5a3674298fcb542781cfbad856d9 data/bejeweled/recipes/opal_from_opal_block.json

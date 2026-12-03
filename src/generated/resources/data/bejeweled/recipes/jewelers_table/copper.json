@@ -1,0 +1,24 @@
+{
+  "type": "bejeweled:jewelers_table",
+  "material": {
+    "tag": "forge:ingots/copper"
+  },
+  "results": [
+    {
+      "cost": 1,
+      "result": "bejeweled:copper_ring"
+    },
+    {
+      "cost": 2,
+      "result": "bejeweled:copper_amulet"
+    },
+    {
+      "cost": 2,
+      "result": "bejeweled:copper_bracelet"
+    },
+    {
+      "cost": 3,
+      "result": "bejeweled:copper_circlet"
+    }
+  ]
+}

@@ -79,6 +79,19 @@ public class BlockStateProvider extends net.minecraftforge.client.model.generato
                 .scale(0.4F, 0.4F, 0.4F)
                 .end();
 
+        // Jeweler's Table - model/textures to be supplied later; wiring references block/jewelers_table so the
+        // blockstate and item model are ready to pick them up as soon as they exist.
+        ModelFile jewelersTableModel = new ModelFile.UncheckedModelFile(
+                modLoc("block/jewelers_table")
+        );
+
+        horizontalBlock(
+                ModBlocks.JEWELERS_TABLE.get(),
+                jewelersTableModel
+        );
+
+        simpleBlockItem(ModBlocks.JEWELERS_TABLE.get(), jewelersTableModel);
+
         // Ore blocks
         OreRegistry.blocksByEntry().forEach(this::oreBlock);
 

@@ -38,6 +38,16 @@ public class ModItems {
                     )
             );
 
+    // ===== JEWELER'S TABLE =====
+    public static final RegistryObject<Item> JEWELERS_TABLE =
+            ITEMS.register(
+                    "jewelers_table",
+                    () -> new BlockItem(
+                            ModBlocks.JEWELERS_TABLE.get(),
+                            new Item.Properties()
+                    )
+            );
+
     // ===== PROCESSED MASTER GEM =====
     public static final RegistryObject<Item> GEM_ITEM =
             ITEMS.register("gem_item", () -> new GemItem(new Item.Properties()));

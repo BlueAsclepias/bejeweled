@@ -1,0 +1,24 @@
+{
+  "type": "bejeweled:jewelers_table",
+  "material": {
+    "tag": "forge:ingots/iron"
+  },
+  "results": [
+    {
+      "cost": 1,
+      "result": "bejeweled:iron_ring"
+    },
+    {
+      "cost": 2,
+      "result": "bejeweled:iron_amulet"
+    },
+    {
+      "cost": 2,
+      "result": "bejeweled:iron_bracelet"
+    },
+    {
+      "cost": 3,
+      "result": "bejeweled:iron_circlet"
+    }
+  ]
+}

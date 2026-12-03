@@ -1,4 +1,4 @@
-// 1.20.1	2026-03-03T11:29:06.55711388	Loot Tables
+// 1.20.1	2026-11-19T19:00:22.541000965	Loot Tables
 163240cd9293761975da30cb47440811bc225056 data/bejeweled/loot_tables/blocks/aquamarine_block.json
 a1a137ed13cf6c7ba1a21234ac1c85d35f8514ab data/bejeweled/loot_tables/blocks/basalt_blue_corundum_ore.json
 f256b51ba4cb29ad106628c5903506a5540afdc9 data/bejeweled/loot_tables/blocks/brain_coral_block_polyp.json
@@ -17,6 +17,7 @@ cbe36d12aef22714b7a63215aee1b90e8d87e59c data/bejeweled/loot_tables/blocks/grani
 326b3362a7b5422e5c30f2f6fa29d96e30815873 data/bejeweled/loot_tables/blocks/granite_topaz_ore.json
 933e4f4c0f0929793794bdd94a34658df5f2729c data/bejeweled/loot_tables/blocks/horn_coral_block_polyp.json
 b63407cf6ee962fcf372a61dc0cb9ace2c157928 data/bejeweled/loot_tables/blocks/jade_block.json
+36fe3679d63c561167969998dca3ed8886fdf396 data/bejeweled/loot_tables/blocks/jewelers_table.json
 a77321159c793b60751fe3a8e3a6a5ec5d727e0a data/bejeweled/loot_tables/blocks/opal_block.json
 ff91cd48d097a6b919decc42db78eff2cba1af23 data/bejeweled/loot_tables/blocks/pearl_block.json
 74ac882f40370474ebc3e67e6084225cd0312cfb data/bejeweled/loot_tables/blocks/peridot_block.json

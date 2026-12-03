@@ -5,6 +5,7 @@ import net.minecraft.data.PackOutput;
 import net.minecraftforge.common.data.LanguageProvider;
 
 import java.util.Arrays;
+import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
 import java.util.stream.Collectors;
@@ -30,8 +31,10 @@ public class LangProvider extends LanguageProvider {
         add("tooltip.bejeweled.grade", "Grade: ");
         add("tooltip.bejeweled.type", "Type: ");
         add("tooltip.bejeweled.material", "Material: ");
+        add("tooltip.bejeweled.jewelers_table_cost", "Cost: %s");
         add("container.bejeweled.gem_cutting_table", "Gem Cutting Table");
         add("container.bejeweled.gem_cutting", "Gem Cutting");
+        add("container.bejeweled.jewelers_table", "Jeweler's Table");
 
         // Jewel Type
         add("jeweltype.bejeweled.amulet", "Amulet");
@@ -58,10 +61,16 @@ public class LangProvider extends LanguageProvider {
         add("item.bejeweled.jewel_name", "%s %s %s %s");
         add("item.bejeweled.gem_name", "%s %s");
 
-        ModItems.ITEMS.getEntries().forEach(item ->
-                add(item.get(), formatName(Objects.requireNonNull(item.getId()).getPath()))
-        );
+        ModItems.ITEMS.getEntries().forEach(item -> {
+            String path = Objects.requireNonNull(item.getId()).getPath();
+            add(item.get(), NAME_OVERRIDES.getOrDefault(path, formatName(path)));
+        });
     }
+
+    // Auto-generated names that need special-casing (e.g. possessives) instead of plain underscore-splitting.
+    private static final Map<String, String> NAME_OVERRIDES = Map.of(
+            "jewelers_table", "Jeweler's Table"
+    );
 
     private static final Set<String> LOWERCASE = Set.of("of", "and", "the");
 

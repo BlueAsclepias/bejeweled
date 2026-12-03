@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "bejeweled:block/jewelers_table",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "bejeweled:block/jewelers_table"
+    },
+    "facing=south": {
+      "model": "bejeweled:block/jewelers_table",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "bejeweled:block/jewelers_table",
+      "y": 270
+    }
+  }
+}

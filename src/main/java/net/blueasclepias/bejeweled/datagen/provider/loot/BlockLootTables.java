@@ -48,8 +48,9 @@ public class BlockLootTables extends BlockLootSubProvider {
             add(block, createSingleItemTable(item));
         });
 
-        // === Workstation ===
+        // === Workstations ===
         dropSelf(ModBlocks.GEM_CUTTING_TABLE.get());
+        dropSelf(ModBlocks.JEWELERS_TABLE.get());
     }
 
     @Override
