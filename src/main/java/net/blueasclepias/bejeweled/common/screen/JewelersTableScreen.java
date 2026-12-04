@@ -22,14 +22,17 @@ import static net.blueasclepias.bejeweled.Bejeweled.MOD_ID;
 /**
  * Client-side screen for the Jeweler's Table, ported 1:1 from vanilla's {@code StonecutterScreen}: a scrollable
  * 4x3 grid of selectable result icons starting at (52, 14) relative to the screen, with a scrollbar at (119, 15)
- * when there are more than 12 matching options. The one addition over vanilla is a fourth button sprite state for
+ * when there are more than 12 matching options. The additions over vanilla are a fourth button sprite state for
  * options the player can't currently afford (see {@link JewelersTableMenu#isOptionAffordable}), which are rendered
- * grayed out and ignore clicks entirely.
+ * grayed out and ignore clicks entirely, a matching {@code unaffordable.png} overlay drawn on top of those
+ * buttons' item icons, and a cost tooltip line colored green or red depending on affordability.
  */
 public class JewelersTableScreen extends AbstractContainerScreen<JewelersTableMenu> {
 
     private static final ResourceLocation TEXTURE =
             ResourceLocation.fromNamespaceAndPath("minecraft", "textures/gui/container/stonecutter.png");
+    private static final ResourceLocation UNAFFORDABLE_OVERLAY =
+            ResourceLocation.fromNamespaceAndPath(MOD_ID, "textures/gui/unaffordable.png");
 
     private static final int SCROLLER_WIDTH = 12;
     private static final int SCROLLER_HEIGHT = 15;
@@ -90,8 +93,9 @@ public class JewelersTableScreen extends AbstractContainerScreen<JewelersTableMe
                     JewelersTableMenu.Option option = list.get(l);
                     ItemStack stack = option.result().stack();
                     List<Component> tooltip = new ArrayList<>(Screen.getTooltipFromItem(this.minecraft, stack));
+                    ChatFormatting costColor = this.menu.isOptionAffordable(l) ? ChatFormatting.GREEN : ChatFormatting.RED;
                     tooltip.add(Component.translatable("tooltip.bejeweled.jewelers_table_cost", option.result().cost())
-                            .withStyle(ChatFormatting.GRAY));
+                            .withStyle(costColor));
                     gui.renderTooltip(this.font, tooltip, stack.getTooltipImage(), stack, x, y);
                 }
             }
@@ -128,6 +132,9 @@ public class JewelersTableScreen extends AbstractContainerScreen<JewelersTableMe
             int row = j / RECIPES_COLUMNS;
             int y1 = y + row * 18 + 2;
             gui.renderItem(list.get(i).result().stack(), k, y1);
+            if (!this.menu.isOptionAffordable(i)) {
+                gui.blit(UNAFFORDABLE_OVERLAY, k, y1, 0, 0, 16, 16, 16, 16);
+            }
         }
     }
 

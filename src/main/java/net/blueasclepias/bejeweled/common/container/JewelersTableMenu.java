@@ -2,9 +2,9 @@ package net.blueasclepias.bejeweled.common.container;
 
 import com.google.common.collect.Lists;
 import net.blueasclepias.bejeweled.common.recipe.JewelersTableRecipe;
+import net.blueasclepias.bejeweled.common.recipe.JewelersTableRecipeRegistry;
 import net.blueasclepias.bejeweled.common.registry.ModBlocks;
 import net.blueasclepias.bejeweled.common.registry.ModMenus;
-import net.blueasclepias.bejeweled.common.registry.ModRecipes;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.Container;
@@ -182,7 +182,7 @@ public class JewelersTableMenu extends AbstractContainerMenu {
         ItemStack stack = this.inputSlot.getItem();
         if (!stack.is(this.input.getItem())) {
             this.input = stack.copy();
-            this.setupOptionList(inventory, stack);
+            this.setupOptionList(stack);
         } else if (this.isValidOptionIndex(this.selectedOptionIndex.get())
                 && !this.options.get(this.selectedOptionIndex.get()).isAffordable(stack)) {
             // Same item type, but the remaining count no longer covers the selected option (e.g. partial
@@ -193,14 +193,12 @@ public class JewelersTableMenu extends AbstractContainerMenu {
         }
     }
 
-    private void setupOptionList(Container container, ItemStack stack) {
+    private void setupOptionList(ItemStack stack) {
         this.options.clear();
         this.selectedOptionIndex.set(-1);
         this.resultSlot.set(ItemStack.EMPTY);
         if (!stack.isEmpty()) {
-            List<JewelersTableRecipe> matching = this.level.getRecipeManager().getRecipesFor(
-                    ModRecipes.JEWELERS_TABLE_TYPE.get(), container, this.level
-            );
+            List<JewelersTableRecipe> matching = JewelersTableRecipeRegistry.getRecipesFor(stack);
             for (JewelersTableRecipe recipe : matching) {
                 for (JewelersTableRecipe.Result result : recipe.results()) {
                     this.options.add(new Option(recipe, result));
@@ -252,9 +250,7 @@ public class JewelersTableMenu extends AbstractContainerMenu {
                 if (!this.moveItemStackTo(slotStack, INV_SLOT_START, USE_ROW_SLOT_END, false)) {
                     return ItemStack.EMPTY;
                 }
-            } else if (this.level.getRecipeManager()
-                    .getRecipeFor(ModRecipes.JEWELERS_TABLE_TYPE.get(), new SimpleContainer(slotStack), this.level)
-                    .isPresent()) {
+            } else if (!JewelersTableRecipeRegistry.getRecipesFor(slotStack).isEmpty()) {
                 if (!this.moveItemStackTo(slotStack, INPUT_SLOT, RESULT_SLOT, false)) {
                     return ItemStack.EMPTY;
                 }

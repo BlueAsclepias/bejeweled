@@ -29,6 +29,13 @@ import java.util.List;
  * {@code material} is a plain {@link Ingredient} (a single item or tag), and each {@code results} entry's
  * {@code result} is an item id string (like a Stonecutter recipe's result field) with an optional {@code count}
  * (default 1) for the output stack size.
+ * <p>
+ * This serializer itself always parses a single file's JSON in isolation and knows nothing about datapacks. The
+ * {@code "replace"} boolean some files declare alongside {@code results} (defaulting to {@code true} when absent)
+ * is handled earlier, by {@link JewelersTableRecipeLoader}, which merges every datapack's layer for a recipe id
+ * into one combined JSON object before calling {@link #fromJson}: {@code "replace": false} appends a layer's
+ * {@code results} onto lower-priority layers' entries instead of discarding them, letting datapacks add new
+ * jewelry options without redeclaring the whole recipe.
  */
 public class JewelersTableRecipeSerializer implements RecipeSerializer<JewelersTableRecipe> {
 
