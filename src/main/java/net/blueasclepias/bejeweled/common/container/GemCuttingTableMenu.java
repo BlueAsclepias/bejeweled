@@ -1,10 +1,14 @@
 package net.blueasclepias.bejeweled.common.container;
 
+import net.blueasclepias.bejeweled.common.advancement.criterion.ModCriteriaTriggers;
 import net.blueasclepias.bejeweled.common.block.entity.GemCuttingTableBlockEntity;
 import net.blueasclepias.bejeweled.common.registry.ModMenus;
+import net.blueasclepias.bejeweled.common.tag.ModTags;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.Container;
+import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
@@ -29,6 +33,12 @@ public class GemCuttingTableMenu extends AbstractContainerMenu {
     private static final int OUTPUT_SLOT = 1;
     private static final int CONTAINER_SLOT_COUNT = 2;
 
+    final Slot inputSlot;
+    final Slot resultSlot;
+
+    private final Player player;
+    Runnable slotUpdateListener = () -> {};
+
     // Server-side constructor
     public GemCuttingTableMenu(
             int id,
@@ -37,11 +47,11 @@ public class GemCuttingTableMenu extends AbstractContainerMenu {
     ) {
         super(ModMenus.GEM_CUTTING_TABLE.get(), id);
         this.blockEntity = blockEntity;
-
+        this.player = playerInventory.player;
         Container container = blockEntity.getInventory();
 
         // === Input slot (only 1 item) ===
-        this.addSlot(new Slot(container, INPUT_SLOT, 8, 35) {
+        this.inputSlot = this.addSlot(new Slot(container, INPUT_SLOT, 8, 35) {
             @Override
             public int getMaxStackSize() {
                 return 1;
@@ -50,10 +60,16 @@ public class GemCuttingTableMenu extends AbstractContainerMenu {
             public int getMaxStackSize(@NotNull ItemStack stack) {
                 return 1;
             }
+            @Override
+            public void setChanged() {
+                super.setChanged();
+                GemCuttingTableMenu.this.slotsChanged(container);
+                GemCuttingTableMenu.this.slotUpdateListener.run();
+            }
         });
 
         // === Output slot ===
-        this.addSlot(new Slot(container, 1, 152, 35) {
+        this.resultSlot = this.addSlot(new Slot(container, OUTPUT_SLOT, 152, 35) {
             @Override
             public boolean mayPlace(@NotNull ItemStack stack) {
                 return false;
@@ -76,6 +92,14 @@ public class GemCuttingTableMenu extends AbstractContainerMenu {
                 playerInventory,
                 getBlockEntity(playerInventory.player.level(), buf)
         );
+    }
+
+    @Override
+    public void slotsChanged(@NotNull Container inventory) {
+        ItemStack stack = this.inputSlot.getItem();
+        if (!stack.isEmpty() && stack.is(ModTags.Items.RAW_GEMS) && this.player instanceof ServerPlayer serverPlayer) {
+            ModCriteriaTriggers.JEWELER_GEM_INPUT.trigger(serverPlayer, stack);
+        }
     }
 
     /**
@@ -160,6 +184,7 @@ public class GemCuttingTableMenu extends AbstractContainerMenu {
             }
 
             slot.onTake(player, stack);
+            this.broadcastChanges();
         }
 
         return result;

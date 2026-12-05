@@ -1,0 +1,40 @@
+{
+  "parent": "bejeweled:appraiser",
+  "criteria": {
+    "obtained_vanilla_rough_gem": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "minecraft:diamond",
+              "minecraft:amethyst_shard",
+              "minecraft:emerald"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "announce_to_chat": true,
+    "description": {
+      "translate": "advancements.bejeweled.extra_steps.description"
+    },
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+      "item": "minecraft:diamond"
+    },
+    "show_toast": true,
+    "title": {
+      "translate": "advancements.bejeweled.extra_steps.title"
+    }
+  },
+  "requirements": [
+    [
+      "obtained_vanilla_rough_gem"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

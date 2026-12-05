@@ -1,0 +1,30 @@
+{
+  "parent": "bejeweled:how_do_i_look",
+  "criteria": {
+    "all_slots_filled": {
+      "conditions": {},
+      "trigger": "bejeweled:all_curios_slots_filled"
+    }
+  },
+  "display": {
+    "announce_to_chat": true,
+    "description": {
+      "translate": "advancements.bejeweled.cover_me_in_jewels.description"
+    },
+    "frame": "challenge",
+    "hidden": false,
+    "icon": {
+      "item": "bejeweled:socketed_ring"
+    },
+    "show_toast": true,
+    "title": {
+      "translate": "advancements.bejeweled.cover_me_in_jewels.title"
+    }
+  },
+  "requirements": [
+    [
+      "all_slots_filled"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

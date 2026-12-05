@@ -1,0 +1,36 @@
+{
+  "criteria": {
+    "obtained_raw_gem": {
+      "conditions": {
+        "items": [
+          {
+            "tag": "bejeweled:raw_gems"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "announce_to_chat": true,
+    "background": "bejeweled:textures/block/gem_cutting_table.png",
+    "description": {
+      "translate": "advancements.bejeweled.appraiser.description"
+    },
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+      "item": "bejeweled:ruby"
+    },
+    "show_toast": true,
+    "title": {
+      "translate": "advancements.bejeweled.appraiser.title"
+    }
+  },
+  "requirements": [
+    [
+      "obtained_raw_gem"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

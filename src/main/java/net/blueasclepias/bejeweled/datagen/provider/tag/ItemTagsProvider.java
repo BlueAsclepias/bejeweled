@@ -100,5 +100,12 @@ public class ItemTagsProvider extends net.minecraft.data.tags.ItemTagsProvider {
         tag(ModTags.Items.CROSS_GENERIC_GEMS).add(ModItems.GEM_ITEM.get());
         tag(ModTags.Items.FORGE_GENERIC_GEMS).add(ModItems.GEM_ITEM.get());
 
+        tag(ModTags.Items.RAW_GEMS)
+                .addTag(ModTags.Items.RAW_GEMSTONES)
+                .addTag(ModTags.Items.RAW_BEADS);
+
+        ModItems.JEWELRY_ITEMS.values().forEach(byMaterial ->
+                byMaterial.values().forEach(item -> tag(ModTags.Items.JEWELRY).add(item.get())));
+        ModItems.SOCKETED_JEWELRY_ITEMS.values().forEach(item -> tag(ModTags.Items.JEWELRY).add(item.get()));
     }
 }

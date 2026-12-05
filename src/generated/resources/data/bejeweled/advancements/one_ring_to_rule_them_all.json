@@ -1,0 +1,38 @@
+{
+  "parent": "bejeweled:diamonds_and_pearls",
+  "criteria": {
+    "obtained_gold_ring": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "bejeweled:gold_ring"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "announce_to_chat": true,
+    "description": {
+      "translate": "advancements.bejeweled.one_ring_to_rule_them_all.description"
+    },
+    "frame": "goal",
+    "hidden": false,
+    "icon": {
+      "item": "bejeweled:gold_ring"
+    },
+    "show_toast": true,
+    "title": {
+      "translate": "advancements.bejeweled.one_ring_to_rule_them_all.title"
+    }
+  },
+  "requirements": [
+    [
+      "obtained_gold_ring"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

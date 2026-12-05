@@ -1,0 +1,34 @@
+{
+  "parent": "bejeweled:expanding_my_options",
+  "criteria": {
+    "input_rough_gem": {
+      "conditions": {
+        "item": {
+          "tag": "bejeweled:raw_gems"
+        }
+      },
+      "trigger": "bejeweled:raw_gem_input"
+    }
+  },
+  "display": {
+    "announce_to_chat": true,
+    "description": {
+      "translate": "advancements.bejeweled.diamonds_and_pearls.description"
+    },
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+      "item": "bejeweled:ruby"
+    },
+    "show_toast": true,
+    "title": {
+      "translate": "advancements.bejeweled.diamonds_and_pearls.title"
+    }
+  },
+  "requirements": [
+    [
+      "input_rough_gem"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

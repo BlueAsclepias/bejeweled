@@ -1,6 +1,7 @@
 package net.blueasclepias.bejeweled;
 
 import com.mojang.logging.LogUtils;
+import net.blueasclepias.bejeweled.common.advancement.criterion.ModCriteriaTriggers;
 import net.blueasclepias.bejeweled.common.creative.ModCreativeTabs;
 import net.blueasclepias.bejeweled.common.network.ModNetwork;
 import net.blueasclepias.bejeweled.common.registry.*;
@@ -50,6 +51,9 @@ public class Bejeweled {
 
         LOGGER.info("Bejeweled is registering creative tab...");
         ModCreativeTabs.register(modEventBus);
+
+        LOGGER.info("Bejeweled is registering advancement criteria...");
+        ModCriteriaTriggers.register();
 
         MinecraftForge.EVENT_BUS.register(this);
     }

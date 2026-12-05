@@ -1,0 +1,51 @@
+{
+  "parent": "bejeweled:ooh_shiny",
+  "criteria": {
+    "superb_gem": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "bejeweled:gem_item"
+            ],
+            "nbt": "{bejeweled:{grade:\"S\"}}"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "superb_jewelry": {
+      "conditions": {
+        "items": [
+          {
+            "nbt": "{bejeweled:{grade:\"S\"}}",
+            "tag": "bejeweled:jewelry"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "announce_to_chat": true,
+    "description": {
+      "translate": "advancements.bejeweled.superb.description"
+    },
+    "frame": "goal",
+    "hidden": false,
+    "icon": {
+      "item": "bejeweled:gem_item"
+    },
+    "show_toast": true,
+    "title": {
+      "translate": "advancements.bejeweled.superb.title"
+    }
+  },
+  "requirements": [
+    [
+      "superb_gem",
+      "superb_jewelry"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

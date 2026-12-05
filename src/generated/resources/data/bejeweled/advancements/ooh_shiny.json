@@ -1,0 +1,38 @@
+{
+  "parent": "bejeweled:gemcutter_bread_and_butter",
+  "criteria": {
+    "obtained_cut_gem": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "bejeweled:gem_item"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "announce_to_chat": true,
+    "description": {
+      "translate": "advancements.bejeweled.ooh_shiny.description"
+    },
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+      "item": "bejeweled:gem_item"
+    },
+    "show_toast": true,
+    "title": {
+      "translate": "advancements.bejeweled.ooh_shiny.title"
+    }
+  },
+  "requirements": [
+    [
+      "obtained_cut_gem"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

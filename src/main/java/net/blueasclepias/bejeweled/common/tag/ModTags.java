@@ -27,6 +27,12 @@ public class ModTags {
         public static final TagKey<Item> PROCESSED_BEADS =
                 TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath(MOD_ID, "processed_beads"));
 
+        public static final TagKey<Item> RAW_GEMS =
+                TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath(MOD_ID, "raw_gems"));
+
+        public static final TagKey<Item> JEWELRY =
+                TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath(MOD_ID, "jewelry"));
+
         // === LOADER TAGS ===
         public static final TagKey<Item> FORGE_GENERIC_GEMS =
                 TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("forge", "gems"));

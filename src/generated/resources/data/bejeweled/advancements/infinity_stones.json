@@ -1,0 +1,69 @@
+{
+  "parent": "bejeweled:ooh_shiny",
+  "criteria": {
+    "has_all_cut_gems": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "bejeweled:gem_item"
+            ],
+            "nbt": "{bejeweled:{gem:\"bejeweled:ruby\"}}"
+          },
+          {
+            "items": [
+              "bejeweled:gem_item"
+            ],
+            "nbt": "{bejeweled:{gem:\"bejeweled:sapphire\"}}"
+          },
+          {
+            "items": [
+              "bejeweled:gem_item"
+            ],
+            "nbt": "{bejeweled:{gem:\"minecraft:emerald\"}}"
+          },
+          {
+            "items": [
+              "bejeweled:gem_item"
+            ],
+            "nbt": "{bejeweled:{gem:\"bejeweled:garnet\"}}"
+          },
+          {
+            "items": [
+              "bejeweled:gem_item"
+            ],
+            "nbt": "{bejeweled:{gem:\"minecraft:amethyst_shard\"}}"
+          },
+          {
+            "items": [
+              "bejeweled:gem_item"
+            ],
+            "nbt": "{bejeweled:{gem:\"bejeweled:topaz\"}}"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "announce_to_chat": true,
+    "description": {
+      "translate": "advancements.bejeweled.infinity_stones.description"
+    },
+    "frame": "challenge",
+    "hidden": false,
+    "icon": {
+      "item": "bejeweled:gem_item"
+    },
+    "show_toast": true,
+    "title": {
+      "translate": "advancements.bejeweled.infinity_stones.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_all_cut_gems"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

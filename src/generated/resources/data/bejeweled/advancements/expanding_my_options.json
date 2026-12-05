@@ -1,0 +1,37 @@
+{
+  "parent": "bejeweled:appraiser",
+  "criteria": {
+    "placed_jewelers_table": {
+      "conditions": {
+        "location": [
+          {
+            "block": "bejeweled:jewelers_table",
+            "condition": "minecraft:block_state_property"
+          }
+        ]
+      },
+      "trigger": "minecraft:placed_block"
+    }
+  },
+  "display": {
+    "announce_to_chat": true,
+    "description": {
+      "translate": "advancements.bejeweled.expanding_my_options.description"
+    },
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+      "item": "bejeweled:jewelers_table"
+    },
+    "show_toast": true,
+    "title": {
+      "translate": "advancements.bejeweled.expanding_my_options.title"
+    }
+  },
+  "requirements": [
+    [
+      "placed_jewelers_table"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

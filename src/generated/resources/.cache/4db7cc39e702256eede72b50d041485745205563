@@ -1,5 +1,7 @@
-// 1.20.1	2026-11-19T18:27:37.017975543	Tags for minecraft:item mod id bejeweled
+// 1.20.1	2026-12-05T19:08:31.613801742	Tags for minecraft:item mod id bejeweled
+38f7133fcd3ae9f9097ea22bdf49a4aa0b2d5441 data/bejeweled/tags/items/jewelry.json
 c271fa1a0a9b562747382c0388e7d8af69b01d20 data/bejeweled/tags/items/raw_beads.json
+376ba39f086e91fa7a8b8883c93f04db97c44e4d data/bejeweled/tags/items/raw_gems.json
 dc1e0a33d5b01d3df57c37f5415c9b07263a2270 data/bejeweled/tags/items/raw_gemstones.json
 cecc8c2f4c22f694500522167e4ee0cca7b8c9f4 data/c/tags/items/gems.json
 bde6ca31173d1f22d5f6fe355dc90c9faa35b239 data/c/tags/items/gems/amethyst_shard.json

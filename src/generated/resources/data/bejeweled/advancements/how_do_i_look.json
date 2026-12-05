@@ -1,0 +1,43 @@
+{
+  "parent": "bejeweled:diamonds_and_pearls",
+  "criteria": {
+    "wore_jewelry": {
+      "conditions": {
+        "curios:slot": {
+          "slots": [
+            "ring",
+            "bracelet",
+            "necklace",
+            "head"
+          ]
+        },
+        "item": {
+          "tag": "bejeweled:jewelry"
+        },
+        "location": {}
+      },
+      "trigger": "curios:equip_curio"
+    }
+  },
+  "display": {
+    "announce_to_chat": true,
+    "description": {
+      "translate": "advancements.bejeweled.how_do_i_look.description"
+    },
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+      "item": "bejeweled:gold_amulet"
+    },
+    "show_toast": true,
+    "title": {
+      "translate": "advancements.bejeweled.how_do_i_look.title"
+    }
+  },
+  "requirements": [
+    [
+      "wore_jewelry"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

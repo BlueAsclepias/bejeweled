@@ -79,8 +79,7 @@ public class BlockStateProvider extends net.minecraftforge.client.model.generato
                 .scale(0.4F, 0.4F, 0.4F)
                 .end();
 
-        // Jeweler's Table - model/textures to be supplied later; wiring references block/jewelers_table so the
-        // blockstate and item model are ready to pick them up as soon as they exist.
+        // Jeweler's Table
         ModelFile jewelersTableModel = new ModelFile.UncheckedModelFile(
                 modLoc("block/jewelers_table")
         );
@@ -90,7 +89,32 @@ public class BlockStateProvider extends net.minecraftforge.client.model.generato
                 jewelersTableModel
         );
 
-        simpleBlockItem(ModBlocks.JEWELERS_TABLE.get(), jewelersTableModel);
+        itemModels()
+                .getBuilder("jewelers_table")
+                .parent(jewelersTableModel)
+                .transforms()
+                .transform(ItemDisplayContext.GUI)
+                .rotation(30, 225, 0)
+                .scale(0.625F, 0.625F, 0.625F)
+                .end()
+                .transform(ItemDisplayContext.FIRST_PERSON_RIGHT_HAND)
+                .rotation(0, 45, 0)
+                .scale(0.4F, 0.4F, 0.4F)
+                .end()
+                .transform(ItemDisplayContext.FIRST_PERSON_LEFT_HAND)
+                .rotation(0, 225, 0)
+                .scale(0.4F, 0.4F, 0.4F)
+                .end()
+                .transform(ItemDisplayContext.THIRD_PERSON_RIGHT_HAND)
+                .rotation(10, -45, 170)
+                .translation(0, 1.5F, -2.75F)
+                .scale(0.4F, 0.4F, 0.4F)
+                .end()
+                .transform(ItemDisplayContext.THIRD_PERSON_LEFT_HAND)
+                .rotation(10, 135, 170)
+                .translation(0, 1.5F, -2.75F)
+                .scale(0.4F, 0.4F, 0.4F)
+                .end();
 
         // Ore blocks
         OreRegistry.blocksByEntry().forEach(this::oreBlock);

@@ -1,5 +1,6 @@
 package net.blueasclepias.bejeweled.datagen.bootstrap;
 
+import net.blueasclepias.bejeweled.datagen.provider.advancement.AdvancementProvider;
 import net.blueasclepias.bejeweled.datagen.provider.block.BlockStateProvider;
 import net.blueasclepias.bejeweled.datagen.provider.gem.GemDefinitionProvider;
 import net.blueasclepias.bejeweled.datagen.provider.item.ItemModelProvider;
@@ -15,10 +16,12 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.data.DataGenerator;
 import net.minecraft.data.PackOutput;
 import net.minecraftforge.common.data.ExistingFileHelper;
+import net.minecraftforge.common.data.ForgeAdvancementProvider;
 import net.minecraftforge.data.event.GatherDataEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
+import java.util.List;
 import java.util.concurrent.CompletableFuture;
 
 import static net.blueasclepias.bejeweled.Bejeweled.MOD_ID;
@@ -67,6 +70,13 @@ public class DataGenerators {
             gen.addProvider(true, new LootModifierProvider(packOutput));
 
             gen.addProvider(true, new RecipeProvider(packOutput));
+
+            gen.addProvider(true, new ForgeAdvancementProvider(
+                    packOutput,
+                    lookupProvider,
+                    existingFileHelper,
+                    List.of(new AdvancementProvider())
+            ));
         }
     }
 }

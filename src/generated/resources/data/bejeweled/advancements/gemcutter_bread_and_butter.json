@@ -1,0 +1,37 @@
+{
+  "parent": "bejeweled:appraiser",
+  "criteria": {
+    "placed_gem_cutting_table": {
+      "conditions": {
+        "location": [
+          {
+            "block": "bejeweled:gem_cutting_table",
+            "condition": "minecraft:block_state_property"
+          }
+        ]
+      },
+      "trigger": "minecraft:placed_block"
+    }
+  },
+  "display": {
+    "announce_to_chat": true,
+    "description": {
+      "translate": "advancements.bejeweled.gemcutter_bread_and_butter.description"
+    },
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+      "item": "bejeweled:gem_cutting_table"
+    },
+    "show_toast": true,
+    "title": {
+      "translate": "advancements.bejeweled.gemcutter_bread_and_butter.title"
+    }
+  },
+  "requirements": [
+    [
+      "placed_gem_cutting_table"
+    ]
+  ],
+  "sends_telemetry_event": true
+}
