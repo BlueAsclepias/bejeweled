@@ -69,60 +69,21 @@ public class GemCuttingTableScreen extends AbstractContainerScreen<GemCuttingTab
             int mouseX,
             int mouseY
     ) {
+        this.renderBackground(gui);
+
         // Background
-        gui.blit(
-                TEXTURE,
-                leftPos,
-                topPos,
-                0,
-                0,
-                imageWidth,
-                imageHeight);
+        gui.blit(TEXTURE, leftPos, topPos, 0, 0, imageWidth, imageHeight);
 
         // Inventory
-        gui.blit(
-                SLOT,
-                leftPos + 7,
-                topPos + 83,
-                7,
-                17,
-                162,
-                54
-        );
+        gui.blit(SLOT, leftPos + 7, topPos + 83, 7, 17, 162, 54);
         // Hotbar
-        gui.blit(
-                SLOT,
-                leftPos + 7,
-                topPos + 141,
-                7,
-                197,
-                162,
-                18
-        );
+        gui.blit(SLOT, leftPos + 7, topPos + 141, 7, 197, 162, 18);
 
-        // input
-        gui.blit(
-                SLOT,
-                leftPos + 7,
-                topPos + 34,
-                7,
-                17,
-                18,
-                18
-        );
+        // Input
+        gui.blit(SLOT, leftPos + 7, topPos + 34, 7, 17, 18, 18);
 
-
-        // output
-        gui.blit(
-                SLOT,
-                leftPos + 151,
-                topPos + 34,
-                7,
-                17,
-                18,
-                18
-        );
-
+        // Output
+        gui.blit(SLOT, leftPos + 151, topPos + 34, 7, 17, 18, 18);
     }
 
     @Override
@@ -132,7 +93,6 @@ public class GemCuttingTableScreen extends AbstractContainerScreen<GemCuttingTab
             int mouseY,
             float partialTick
     ) {
-        renderBackground(gui);
         super.render(gui, mouseX, mouseY, partialTick);
         renderTooltip(gui, mouseX, mouseY);
     }

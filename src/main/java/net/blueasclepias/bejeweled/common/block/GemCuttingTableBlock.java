@@ -11,7 +11,9 @@ import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Mirror;
 import net.minecraft.world.level.block.RenderShape;
+import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
@@ -45,21 +47,13 @@ public class GemCuttingTableBlock extends BaseEntityBlock {
      */
     @Override
     public @NotNull InteractionResult use(
-            @NotNull BlockState state,
-            Level level,
-            @NotNull BlockPos pos,
-            @NotNull Player player,
-            @NotNull InteractionHand hand,
-            @NotNull BlockHitResult hit
+            @NotNull BlockState state, Level level, @NotNull BlockPos pos,
+            @NotNull Player player, @NotNull InteractionHand hand, @NotNull BlockHitResult hit
     ) {
         if (!level.isClientSide) {
             BlockEntity be = level.getBlockEntity(pos);
             if (be instanceof GemCuttingTableBlockEntity workstation) {
-                NetworkHooks.openScreen(
-                        (ServerPlayer) player,
-                        workstation,
-                        pos
-                );
+                NetworkHooks.openScreen((ServerPlayer) player, workstation, pos);
             }
         }
         return InteractionResult.sidedSuccess(level.isClientSide);
@@ -71,11 +65,7 @@ public class GemCuttingTableBlock extends BaseEntityBlock {
     }
 
     @Override
-    public @NotNull VoxelShape getOcclusionShape(
-            BlockState state,
-            BlockGetter level,
-            BlockPos pos
-    ) {
+    public @NotNull VoxelShape getOcclusionShape(BlockState state, BlockGetter level, BlockPos pos) {
         return Shapes.empty();
     }
 
@@ -86,10 +76,17 @@ public class GemCuttingTableBlock extends BaseEntityBlock {
 
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext context) {
-        return defaultBlockState().setValue(
-                FACING,
-                context.getHorizontalDirection().getOpposite()
-        );
+        return defaultBlockState().setValue(FACING, context.getHorizontalDirection().getOpposite());
+    }
+
+    @Override
+    public @NotNull BlockState rotate(BlockState state, Rotation rotation) {
+        return state.setValue(FACING, rotation.rotate(state.getValue(FACING)));
+    }
+
+    @Override
+    public @NotNull BlockState mirror(BlockState state, Mirror mirror) {
+        return state.rotate(mirror.getRotation(state.getValue(FACING)));
     }
 
     @Override

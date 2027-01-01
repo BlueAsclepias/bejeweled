@@ -40,11 +40,7 @@ public class GemCuttingTableMenu extends AbstractContainerMenu {
     Runnable slotUpdateListener = () -> {};
 
     // Server-side constructor
-    public GemCuttingTableMenu(
-            int id,
-            Inventory playerInventory,
-            @NotNull GemCuttingTableBlockEntity blockEntity
-    ) {
+    public GemCuttingTableMenu(int id, Inventory playerInventory, @NotNull GemCuttingTableBlockEntity blockEntity) {
         super(ModMenus.GEM_CUTTING_TABLE.get(), id);
         this.blockEntity = blockEntity;
         this.player = playerInventory.player;
@@ -82,16 +78,8 @@ public class GemCuttingTableMenu extends AbstractContainerMenu {
     }
 
     // Client-side constructor
-    public GemCuttingTableMenu(
-            int id,
-            Inventory playerInventory,
-            FriendlyByteBuf buf
-    ) {
-        this(
-                id,
-                playerInventory,
-                getBlockEntity(playerInventory.player.level(), buf)
-        );
+    public GemCuttingTableMenu(int id, Inventory playerInventory, FriendlyByteBuf buf) {
+        this(id, playerInventory, getBlockEntity(playerInventory.player.level(), buf));
     }
 
     @Override
@@ -118,12 +106,7 @@ public class GemCuttingTableMenu extends AbstractContainerMenu {
 
             // Output → player
             if (index == OUTPUT_SLOT) {
-                if (!this.moveItemStackTo(
-                        stack,
-                        CONTAINER_SLOT_COUNT,
-                        this.slots.size(),
-                        true
-                )) {
+                if (!this.moveItemStackTo(stack, CONTAINER_SLOT_COUNT, this.slots.size(), true)) {
                     return ItemStack.EMPTY;
                 }
                 slot.onQuickCraft(stack, result);
@@ -131,31 +114,16 @@ public class GemCuttingTableMenu extends AbstractContainerMenu {
 
             // Player → input
             else if (index >= CONTAINER_SLOT_COUNT) {
-                if (!this.moveItemStackTo(
-                        stack,
-                        INPUT_SLOT,
-                        INPUT_SLOT + 1,
-                        false
-                )) {
+                if (!this.moveItemStackTo(stack, INPUT_SLOT, INPUT_SLOT + 1, false)) {
                     return ItemStack.EMPTY;
                 }
                 // Inventory ↔ hotbar
                 else if (index < CONTAINER_SLOT_COUNT + 27) {
-                    if (!this.moveItemStackTo(
-                            stack,
-                            CONTAINER_SLOT_COUNT + 27,
-                            this.slots.size(),
-                            false
-                    )) {
+                    if (!this.moveItemStackTo(stack, CONTAINER_SLOT_COUNT + 27, this.slots.size(), false)) {
                         return ItemStack.EMPTY;
                     }
                 } else {
-                    if (!this.moveItemStackTo(
-                            stack,
-                            CONTAINER_SLOT_COUNT,
-                            CONTAINER_SLOT_COUNT + 27,
-                            false
-                    )) {
+                    if (!this.moveItemStackTo(stack, CONTAINER_SLOT_COUNT, CONTAINER_SLOT_COUNT + 27, false)) {
                         return ItemStack.EMPTY;
                     }
                 }
@@ -163,12 +131,7 @@ public class GemCuttingTableMenu extends AbstractContainerMenu {
 
             // Input → player
             else if (index == INPUT_SLOT) {
-                if (!this.moveItemStackTo(
-                        stack,
-                        CONTAINER_SLOT_COUNT,
-                        this.slots.size(),
-                        false
-                )) {
+                if (!this.moveItemStackTo(stack, CONTAINER_SLOT_COUNT, this.slots.size(), false)) {
                     return ItemStack.EMPTY;
                 }
             }
@@ -196,28 +159,19 @@ public class GemCuttingTableMenu extends AbstractContainerMenu {
      */
     @Override
     public boolean stillValid(@NotNull Player player) {
-        return isBlockEntityValid() &&
-                player.distanceToSqr(
-                        blockEntity.getBlockPos().getCenter()
-                ) <= 64.0;
+        return isBlockEntityValid() && player.distanceToSqr(blockEntity.getBlockPos().getCenter()) <= 64.0;
     }
 
     private boolean isBlockEntityValid() {
         Level level = blockEntity.getLevel();
-        return level != null &&
-                level.getBlockEntity(blockEntity.getBlockPos()) == blockEntity;
+        return level != null && level.getBlockEntity(blockEntity.getBlockPos()) == blockEntity;
     }
 
-    private static GemCuttingTableBlockEntity getBlockEntity(
-            @NotNull Level level,
-            @NotNull FriendlyByteBuf buf
-    ) {
+    private static GemCuttingTableBlockEntity getBlockEntity(@NotNull Level level, @NotNull FriendlyByteBuf buf) {
         BlockPos pos = buf.readBlockPos();
         BlockEntity be = level.getBlockEntity(pos);
         if (!(be instanceof GemCuttingTableBlockEntity workstation)) {
-            throw new IllegalStateException(
-                    "Expected GemCuttingTableBlockEntity at " + pos
-            );
+            throw new IllegalStateException("Expected GemCuttingTableBlockEntity at " + pos);
         }
         return workstation;
     }
@@ -226,20 +180,14 @@ public class GemCuttingTableMenu extends AbstractContainerMenu {
     private void addPlayerInventory(Inventory inv) {
         for (int row = 0; row < 3; row++) {
             for (int col = 0; col < 9; col++) {
-                addSlot(new Slot(inv, col + row * 9 + 9,
-                        8 + col * 18,
-                        84 + row * 18
-                ));
+                addSlot(new Slot(inv, col + row * 9 + 9, 8 + col * 18, 84 + row * 18));
             }
         }
     }
 
     private void addPlayerHotbar(Inventory inv) {
         for (int col = 0; col < 9; col++) {
-            addSlot(new Slot(inv, col,
-                    8 + col * 18,
-                    142
-            ));
+            addSlot(new Slot(inv, col, 8 + col * 18, 142));
         }
     }
 

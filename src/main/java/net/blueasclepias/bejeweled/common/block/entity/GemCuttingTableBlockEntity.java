@@ -48,16 +48,8 @@ public class GemCuttingTableBlockEntity extends BlockEntity implements MenuProvi
 
     // Server, please construct the menu
     @Override
-    public AbstractContainerMenu createMenu(
-            int id,
-            @NotNull Inventory playerInventory,
-            @NotNull Player player
-    ) {
-        return new GemCuttingTableMenu(
-                id,
-                playerInventory,
-                this
-        );
+    public AbstractContainerMenu createMenu(int id, @NotNull Inventory playerInventory, @NotNull Player player) {
+        return new GemCuttingTableMenu(id, playerInventory, this);
     }
 
     public Container getInventory() {
